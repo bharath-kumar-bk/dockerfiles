@@ -2,7 +2,7 @@ FROM python:3.9-slim
 WORKDIR /opt/server
 COPY requirements.txt .
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends gcc python3-dev libc6-dev && \
+    apt-get install -y --no-install-recommends gcc python3-dev libc6-dev libexpat1 && \
     pip3 install --no-cache-dir -r requirements.txt && \
     apt-get purge -y gcc python3-dev libc6-dev && \
     apt-get autoremove -y && \
