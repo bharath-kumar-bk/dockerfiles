@@ -1,0 +1,12 @@
+FROM golang:1.23-alpine AS build
+WORKDIR /opt/server
+COPY *.go ./
+RUN go mod init dispatch && go mod tidy && go build -o dispatch .
+
+FROM alpine:3.20
+WORKDIR /opt/server
+COPY --from=build /opt/server/dispatch .
+ENV AMQP_HOST="rabbitmq" \
+    AMQP_USER="roboshop" \
+    AMQP_PASS="roboshop123"
+CMD ["./dispatch"]
